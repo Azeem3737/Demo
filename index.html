@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Domino Pizza & Fast Food — Dunyapur | Fresh Pizza, Burgers & Deals</title>
+<meta name="description" content="Domino Pizza & Fast Food, Dunyapur. Delicious pizzas, burgers, rice, pasta, deals & free home delivery. Order now: 0346-7122697" />
+<meta property="og:title" content="Domino Pizza & Fast Food — Dunyapur" />
+<meta property="og:description" content="Delicious & Fresh Pizza for Everyone! Great Taste • Best Quality • Fast Delivery" />
+<meta property="og:type" content="restaurant" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css" />
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Domino Pizza & Fast Food",
+  "servesCuisine":["Pizza","Fast Food","Pakistani"],
+  "address":{"@type":"PostalAddress","streetAddress":"Railway Road, Opposite Attock Pump","addressLocality":"Dunyapur","addressCountry":"PK"},
+  "telephone":"+923467122697",
+  "openingHours":"Mo-Su 10:00-02:00",
+  "priceRange":"Rs."
+}
+</script>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader"><div class="loader-pizza">🍕</div></div>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span><i class="fa-solid fa-clock"></i> 10:00 AM – 2:00 AM</span>
+    <span><i class="fa-solid fa-phone"></i> 0346-7122697</span>
+    <span class="hide-sm"><i class="fa-solid fa-location-dot"></i> Railway Road, Dunyapur</span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-icon">🍕</span>
+      <span class="logo-text">Domino<small>Pizza & Fast Food</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Our Menu</a></li>
+      <li><a href="#deals">Special Deals</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#menu" class="btn btn-primary hide-sm">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="badge">Starting From Rs. 450</span>
+      <h1>Delicious & Fresh<br><span class="grad">Pizza</span> for Everyone!</h1>
+      <p class="hero-sub">Great Taste • Best Quality • Fast Delivery</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary btn-lg">Order Now <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#menu" class="btn btn-outline btn-lg">Explore Menu</a>
+      </div>
+      <div class="hero-tags">
+        <span><i class="fa-solid fa-check"></i> Dine In</span>
+        <span><i class="fa-solid fa-check"></i> Takeaway</span>
+        <span><i class="fa-solid fa-check"></i> Free Home Delivery</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80" alt="Fresh Pizza" loading="eager">
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <h2 class="section-title">Explore Categories</h2>
+    <p class="section-sub">Pick your craving</p>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section section-alt" id="menu">
+  <div class="container">
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-sub">Full menu — pizzas, burgers, deals & more</p>
+
+    <!-- Search + Filter -->
+    <div class="menu-tools">
+      <input type="text" id="searchInput" placeholder="🔍 Search food items..." />
+      <select id="filterSelect">
+        <option value="all">All Categories</option>
+        <option value="pizza">Pizzas</option>
+        <option value="burgers">Burgers</option>
+        <option value="rice">Rice</option>
+        <option value="pasta">Pasta</option>
+        <option value="wraps">Wraps</option>
+        <option value="fries">Fries</option>
+        <option value="shawarma">Shawarma</option>
+        <option value="crispy">Crispy Chicken</option>
+        <option value="paratha">Paratha Roll</option>
+        <option value="dips">Dips</option>
+      </select>
+    </div>
+
+    <!-- Pizza groups -->
+    <div class="pizza-groups" id="pizzaGroups"></div>
+
+    <!-- Simple items grouped -->
+    <div id="simpleItems"></div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="section" id="deals">
+  <div class="container">
+    <h2 class="section-title">🔥 Our Deals</h2>
+    <p class="section-sub">24 value-packed deals for every appetite</p>
+    <div class="deal-grid" id="dealGrid"></div>
+  </div>
+</section>
+
+<!-- HAPPY DEALS -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">😊 Happy Deals</h2>
+    <p class="section-sub">Bigger savings, happier meals</p>
+    <div class="deal-grid" id="happyGrid"></div>
+  </div>
+</section>
+
+<!-- STUDENT DEALS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">🎓 Student Deals</h2>
+    <p class="section-sub">Budget-friendly combos for students</p>
+    <div class="deal-grid" id="studentGrid"></div>
+  </div>
+</section>
+
+<!-- FAMILY DEALS -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">👨‍👩‍👧 Family Deals</h2>
+    <p class="section-sub">Feast for the whole family</p>
+    <div class="deal-grid" id="familyGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80" alt="Restaurant" loading="lazy">
+    </div>
+    <div class="about-text">
+      <h2 class="section-title left">Welcome to Domino Pizza & Fast Food</h2>
+      <p>Enjoy delicious pizzas, juicy burgers, crispy chicken, fresh rice, pasta and much more. At Domino Pizza & Fast Food, we aim to bring great taste, quality food and a memorable dining experience to every customer.</p>
+      <ul class="check-list">
+        <li><i class="fa-solid fa-circle-check"></i> Fresh Ingredients</li>
+        <li><i class="fa-solid fa-circle-check"></i> Delicious Taste</li>
+        <li><i class="fa-solid fa-circle-check"></i> Quality Food</li>
+        <li><i class="fa-solid fa-circle-check"></i> Affordable Prices</li>
+        <li><i class="fa-solid fa-circle-check"></i> Family Friendly</li>
+        <li><i class="fa-solid fa-circle-check"></i> Fast Home Delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section section-alt" id="why">
+  <div class="container">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="why-grid">
+      <div class="why-card"><i class="fa-solid fa-leaf"></i><h3>Fresh Ingredients</h3><p>Only the freshest produce every day.</p></div>
+      <div class="why-card"><i class="fa-solid fa-face-smile"></i><h3>Delicious Taste</h3><p>Recipes your taste buds will love.</p></div>
+      <div class="why-card"><i class="fa-solid fa-truck-fast"></i><h3>Fast Delivery</h3><p>Hot food delivered to your door.</p></div>
+      <div class="why-card"><i class="fa-solid fa-tags"></i><h3>Affordable Prices</h3><p>Premium taste without premium prices.</p></div>
+      <div class="why-card"><i class="fa-solid fa-people-roof"></i><h3>Family Friendly</h3><p>A warm space for the whole family.</p></div>
+      <div class="why-card"><i class="fa-solid fa-thumbs-up"></i><h3>Satisfaction</h3><p>Your happiness is our priority.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Domino Pizza & Fast Food</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Railway Road, Opposite Attock Pump, Dunyapur, Pakistan</p>
+        <p><i class="fa-solid fa-phone"></i> <a href="tel:03467122697">0346-7122697</a></p>
+        <p><i class="fa-solid fa-phone"></i> <a href="tel:03029173431">0302-9173431</a></p>
+        <p><i class="fa-solid fa-phone"></i> <a href="tel:03087410034">0308-7410034</a></p>
+        <p><i class="fa-solid fa-clock"></i> 10:00 AM – 2:00 AM</p>
+        <p><i class="fa-solid fa-utensils"></i> Dine In • Takeaway • Free Home Delivery</p>
+        <div class="contact-actions">
+          <a href="tel:03467122697" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call Now</a>
+          <a href="https://wa.me/923467122697" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Order</a>
+        </div>
+        <div class="map-embed">
+          <iframe title="Map" src="https://www.google.com/maps?q=Dunyapur,Punjab,Pakistan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <h3>Send a Message</h3>
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="tel" name="phone" placeholder="Phone Number" required />
+        <textarea name="msg" rows="4" placeholder="Your Message" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#home" class="logo"><span class="logo-icon">🍕</span><span class="logo-text">Domino<small>Pizza & Fast Food</small></span></a>
+      <p class="footer-desc">Delicious pizzas, burgers, crispy chicken, rice, pasta and much more — served fresh in Dunyapur.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul><li><a href="#home">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#deals">Deals</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul><li>Pizza</li><li>Burgers</li><li>Rice</li><li>Pasta</li><li>Wraps</li><li>Shawarma</li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> Railway Road, Opp. Attock Pump, Dunyapur</li>
+        <li><i class="fa-solid fa-phone"></i> 0346-7122697</li>
+        <li><i class="fa-solid fa-phone"></i> 0302-9173431</li>
+        <li><i class="fa-solid fa-clock"></i> 10:00 AM – 2:00 AM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Domino Pizza & Fast Food. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/923467122697" target="_blank" rel="noopener" class="float-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button class="float-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- CART DRAWER -->
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button id="closeCart" aria-label="Close">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <span id="cartTotal">Rs. 0</span></div>
+    <a href="#" class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</a>
+  </div>
+</aside>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Checkout</h3>
+      <button id="closeCheckout" aria-label="Close">✕</button>
+    </div>
+    <form id="checkoutForm" class="checkout-form">
+      <div class="form-row">
+        <label>Full Name *<input type="text" name="name" required /></label>
+        <label>Phone *<input type="tel" name="phone" required pattern="[0-9+\- ]{7,}" /></label>
+      </div>
+      <div class="form-row">
+        <label>Alt Phone<input type="tel" name="alt" /></label>
+        <label>Order Type *
+          <select name="orderType" required>
+            <option value="Delivery">Delivery</option>
+            <option value="Takeaway">Takeaway</option>
+          </select>
+        </label>
+      </div>
+      <label>Delivery Address *<textarea name="address" rows="2" required></textarea></label>
+      <div class="form-row">
+        <label>Payment Method *
+          <select name="payment" required>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="Cash at Restaurant">Cash at Restaurant</option>
+          </select>
+        </label>
+        <label>Special Instructions<input type="text" name="notes" /></label>
+      </div>
+      <div class="order-summary" id="orderSummary"></div>
+      <button class="btn btn-whatsapp btn-block" type="submit"><i class="fa-brands fa-whatsapp"></i> Confirm via WhatsApp</button>
+      <p class="note">Your order is confirmed only after you send the WhatsApp message.</p>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
